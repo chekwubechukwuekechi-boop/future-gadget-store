@@ -1,551 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FUTURE GADGET | Technology for a better tomorrow</title>
-<meta name="description" content="Shop brand new and fairly used phones, laptops, accessories and home appliances at FUTURE GADGET.">
-
+<meta name="description" content="Shop phones, laptops, accessories and home appliances at FUTURE GADGET.">
 <style>
-:root {
-  --navy:#102b4b;
-  --blue:#2478d4;
-  --light:#eaf3fc;
-  --ash:#f4f6f8;
-  --text:#17283b;
-  --muted:#64748b;
-  --white:#fff;
+:root{--blue:#0756c9;--dark:#101c32;--ash:#f3f6fa;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--ash);color:var(--dark)}
+a{text-decoration:none;color:inherit}
+.announcement{background:var(--dark);color:white;text-align:center;padding:11px;font-size:12px;font-weight:bold}
+header{background:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;color:var(--blue)}
+.logo small{display:block;font-size:10px;color:#68758a;letter-spacing:1px;margin-top:4px}
+nav{display:flex;gap:20px;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--blue)}
+.hero{margin:20px auto;width:92%;border-radius:18px;background:linear-gradient(120deg,#071c42,#0963d9);color:white;padding:55px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:280px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero p{line-height:1.7;max-width:450px;color:#e3edff}
+.hero-art{font-size:85px}
+.btn{display:inline-block;background:white;color:var(--blue);padding:13px 22px;border-radius:8px;font-weight:bold;margin-top:12px}
+section{padding:28px 5%}
+.section-title{font-size:25px;margin:0 0 20px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{background:white;padding:23px 10px;text-align:center;border-radius:12px;font-weight:bold;box-shadow:0 3px 12px #1020400c}
+.category span{display:block;font-size:32px;margin-bottom:10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{padding:13px;border:1px solid #dce2ec;border-radius:8px;background:white;min-width:150px;flex:1}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #1020400c}
+.product img{width:100%;height:175px;object-fit:contain;background:#f7f8fa;padding:12px}
+.product-info{padding:15px}
+.product h3{font-size:16px;margin:0 0 9px}
+.price{font-size:19px;color:var(--blue);font-weight:bold}
+.condition{font-size:12px;color:#65748a;margin:8px 0}
+.stock{font-size:12px;color:#65748a}
+.actions{display:flex;gap:7px;margin-top:12px}
+.actions a{flex:1;text-align:center;padding:10px 5px;border-radius:7px;font-size:12px;font-weight:bold;background:var(--blue);color:white}
+.actions a.secondary{background:#eaf1fc;color:var(--blue)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{background:white;border-radius:12px;padding:22px;text-align:center}
+.ad{background:#dceaff;border-radius:14px;padding:28px;text-align:center}
+footer{background:var(--dark);color:white;padding:35px 5%;line-height:2}
+footer a{color:#a9caff}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#16a34a;color:white;padding:14px 18px;border-radius:30px;font-weight:bold;box-shadow:0 4px 15px #0003}
+.empty{background:white;padding:25px;border-radius:10px;text-align:center;grid-column:1/-1}
+@media(max-width:750px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:35px 7%;min-height:230px}
+ .hero-art{font-size:55px}
+ nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
+ .features{grid-template-columns:1fr}
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:white;
-  color:var(--text);
-}
-a {text-decoration:none}
-.wrap {width:min(1160px,92%);margin:auto}
-.announcement {
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:11px 8px;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:.5px;
-}
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-  padding:20px 0;
-}
-.logo {
-  color:var(--navy);
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:-.7px;
-}
-.logo span {color:var(--blue)}
-.logo small {
-  display:block;
-  font-size:9px;
-  letter-spacing:1px;
-  color:var(--muted);
-  margin-top:4px;
-}
-.search {
-  display:flex;
-  flex:1;
-  max-width:450px;
-}
-.search input {
-  width:100%;
-  padding:13px;
-  border:1px solid #dce4ed;
-  border-radius:9px 0 0 9px;
-  outline:none;
-}
-.search button {
-  border:0;
-  background:var(--blue);
-  color:white;
-  padding:0 18px;
-  border-radius:0 9px 9px 0;
-}
-nav {
-  display:flex;
-  gap:25px;
-  padding:14px 0;
-  border-top:1px solid #e5eaf0;
-  border-bottom:1px solid #e5eaf0;
-}
-nav a {color:var(--text);font-weight:bold;font-size:14px}
-.hero {
-  margin:25px auto;
-  padding:55px 6%;
-  border-radius:22px;
-  background:linear-gradient(110deg,#dceafa,#f4f8fc);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-  overflow:hidden;
-}
-.hero-content {max-width:550px}
-.tag {
-  color:var(--blue);
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-.hero h1 {
-  color:var(--navy);
-  font-size:clamp(34px,5vw,56px);
-  line-height:1.06;
-  margin:15px 0;
-}
-.hero p {
-  color:#52677d;
-  line-height:1.7;
-  max-width:460px;
-}
-.hero-art {
-  font-size:clamp(65px,10vw,120px);
-  white-space:nowrap;
-}
-.btn {
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  padding:14px 22px;
-  border-radius:9px;
-  font-weight:bold;
-  border:0;
-  cursor:pointer;
-}
-section {padding:22px 0 30px}
-.section-title {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:18px;
-}
-.section-title h2 {
-  color:var(--navy);
-  font-size:25px;
-  margin:0;
-}
-.categories {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-}
-.category {
-  background:var(--ash);
-  border-radius:15px;
-  padding:22px 10px;
-  text-align:center;
-  cursor:pointer;
-  transition:.2s;
-}
-.category:hover {transform:translateY(-4px)}
-.category .emoji {
-  display:block;
-  font-size:40px;
-  margin-bottom:10px;
-}
-.category strong {color:var(--navy)}
-.filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:20px;
-}
-.filters input,.filters select {
-  padding:12px;
-  border:1px solid #dce4ed;
-  border-radius:9px;
-  background:white;
-  min-width:150px;
-}
-.products {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:17px;
-}
-.product {
-  border:1px solid #e4eaf0;
-  padding:13px;
-  border-radius:15px;
-  transition:.2s;
-}
-.product:hover {box-shadow:0 8px 24px #102b4b12}
-.product-image {
-  height:170px;
-  background:var(--ash);
-  border-radius:11px;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-}
-.product-image img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:8px;
-}
-.product-image .emoji {font-size:65px}
-.condition {
-  display:inline-block;
-  background:var(--light);
-  color:#1b609f;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  margin-top:12px;
-}
-.product h3 {
-  font-size:15px;
-  margin:10px 0 6px;
-}
-.product p {
-  color:var(--muted);
-  font-size:13px;
-}
-.product button {
-  width:100%;
-  background:var(--navy);
-  color:white;
-  border:0;
-  padding:12px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.empty {
-  display:none;
-  text-align:center;
-  padding:30px;
-  color:var(--muted);
-}
-.features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  background:var(--ash);
-  padding:22px;
-  border-radius:15px;
-  text-align:center;
-}
-.feature {line-height:1.7;color:#465b70}
-.ad-section {
-  margin:25px 0;
-  background:linear-gradient(120deg,var(--navy),#2478d4);
-  color:white;
-  border-radius:18px;
-  padding:35px 25px;
-  text-align:center;
-}
-.ad-section h2 {margin:0 0 12px}
-.ad-section p {line-height:1.7}
-.ad-section a {
-  display:inline-block;
-  background:white;
-  color:var(--navy);
-  padding:12px 20px;
-  border-radius:8px;
-  font-weight:bold;
-  margin-top:8px;
-}
-footer {
-  background:var(--navy);
-  color:white;
-  padding:38px 0;
-  margin-top:20px;
-}
-footer p {
-  color:#c6d5e5;
-  font-size:14px;
-  line-height:1.8;
-}
-footer a {color:#fff}
-.footer-logo {font-size:22px;font-weight:900}
-.footer-logo span {color:#73b5ff}
-.email {overflow-wrap:anywhere}
-.whatsapp-float {
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  background:#168b51;
-  color:white;
-  padding:14px 18px;
-  border-radius:30px;
-  font-weight:bold;
-  box-shadow:0 5px 20px #0002;
-  z-index:10;
-}
-@media(max-width:800px) {
-  .products {grid-template-columns:repeat(2,1fr)}
-  .categories {grid-template-columns:repeat(2,1fr)}
-  .hero {padding:35px 6%}
-  .hero-art {font-size:65px}
-  header {flex-wrap:wrap}
-  .search {order:3;max-width:none;flex-basis:100%}
-}
-@media(max-width:480px) {
-  nav {gap:18px;overflow:auto;white-space:nowrap}
-  .hero-art {display:none}
-  .features {grid-template-columns:1fr}
-  .product-image {height:135px}
-  .section-title h2 {font-size:21px}
-}
+@media(max-width:390px){.products{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
+<div class="announcement">PHONES · LAPTOPS · ACCESSORIES · HOME APPLIANCES | BRAND NEW & FAIRLY USED</div>
 
-<div class="announcement">
-PHONES · LAPTOPS · ACCESSORIES · HOME APPLIANCES | BRAND NEW & FAIRLY USED
-</div>
-
-<header class="wrap">
-  <div class="logo">
-    FG <span>FUTURE GADGET</span>
-    <small>TECHNOLOGY FOR A BETTER TOMORROW</small>
-  </div>
-
-  <div class="search">
-    <input id="search" type="search" placeholder="Search products or brands...">
-    <button onclick="applyFilters()">Search</button>
-  </div>
+<header>
+<div class="logo">FG FUTURE GADGET<small>TECHNOLOGY FOR A BETTER TOMORROW</small></div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#shop">Shop</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<nav class="wrap">
-  <a href="#home">Home</a>
-  <a href="#categories">Categories</a>
-  <a href="#products">Shop</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<main class="wrap">
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">WELCOME TO FUTURE GADGET</div>
-    <h1>Find the right tech for tomorrow.</h1>
-    <p>
-      Explore quality smartphones, laptops, accessories and home appliances.
-      Get the technology you need at great value.
-    </p>
-    <a class="btn" href="#products">Explore products</a>
-  </div>
-  <div class="hero-art">📱💻</div>
-</section>
+<div class="hero">
+<div>
+<h1>Find the right tech for tomorrow.</h1>
+<p>Discover quality smartphones, laptops, accessories and home appliances at great prices.</p>
+<a class="btn" href="#shop">Explore Products →</a>
+</div>
+<div class="hero-art">📱 💻</div>
+</div>
 
 <section id="categories">
-  <div class="section-title"><h2>Shop by category</h2></div>
-  <div class="categories">
-    <div class="category" onclick="chooseCategory('Phones')">
-      <span class="emoji">📱</span><strong>Phones</strong>
-    </div>
-    <div class="category" onclick="chooseCategory('Laptops')">
-      <span class="emoji">💻</span><strong>Laptops</strong>
-    </div>
-    <div class="category" onclick="chooseCategory('Accessories')">
-      <span class="emoji">🎧</span><strong>Accessories</strong>
-    </div>
-    <div class="category" onclick="chooseCategory('Home Appliances')">
-      <span class="emoji">🏠</span><strong>Home Appliances</strong>
-    </div>
-  </div>
+<h2 class="section-title">Shop by Category</h2>
+<div class="categories">
+<div class="category"><span>📱</span>Phones</div>
+<div class="category"><span>💻</span>Laptops</div>
+<div class="category"><span>🎧</span>Accessories</div>
+<div class="category"><span>🏠</span>Home Appliances</div>
+</div>
 </section>
 
-<section id="products">
-  <div class="section-title">
-    <h2>Our products</h2>
-  </div>
-
-  <div class="filters">
-    <select id="categoryFilter" onchange="applyFilters()">
-      <option value="">All categories</option>
-      <option value="Phones">Phones</option>
-      <option value="Laptops">Laptops</option>
-      <option value="Accessories">Accessories</option>
-      <option value="Home Appliances">Home Appliances</option>
-    </select>
-
-    <select id="conditionFilter" onchange="applyFilters()">
-      <option value="">All conditions</option>
-      <option value="Brand New">Brand New</option>
-      <option value="Fairly Used">Fairly Used</option>
-    </select>
-  </div>
-
-  <div class="products" id="productGrid">
-
-    <article class="product" data-name="samsung galaxy phones smartphone" data-category="Phones" data-condition="Brand New">
-      <div class="product-image">
-        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85" alt="Smartphone">
-      </div>
-      <span class="condition">Brand New / Fairly Used</span>
-      <h3>Smartphones</h3>
-      <p>Explore available smartphone models.</p>
-      <button onclick="orderProduct('Smartphones')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="iphone apple phone" data-category="Phones" data-condition="Brand New">
-      <div class="product-image"><span class="emoji">📱</span></div>
-      <span class="condition">Brand New / Fairly Used</span>
-      <h3>iPhones</h3>
-      <p>Ask us about available iPhone models.</p>
-      <button onclick="orderProduct('iPhones')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="hp dell lenovo laptop computer" data-category="Laptops" data-condition="Brand New">
-      <div class="product-image">
-        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=85" alt="Laptop">
-      </div>
-      <span class="condition">Brand New / Fairly Used</span>
-      <h3>Laptops</h3>
-      <p>Find laptops for work, school and business.</p>
-      <button onclick="orderProduct('Laptops')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="earbuds headphones audio" data-category="Accessories" data-condition="Brand New">
-      <div class="product-image"><span class="emoji">🎧</span></div>
-      <span class="condition">Brand New</span>
-      <h3>Earbuds & Headphones</h3>
-      <p>Audio accessories for everyday use.</p>
-      <button onclick="orderProduct('Earbuds and headphones')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="power bank charger charging" data-category="Accessories" data-condition="Brand New">
-      <div class="product-image"><span class="emoji">🔋</span></div>
-      <span class="condition">Brand New</span>
-      <h3>Power Banks</h3>
-      <p>Ask about available power bank capacities.</p>
-      <button onclick="orderProduct('Power banks')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="phone charger cable accessories" data-category="Accessories" data-condition="Brand New">
-      <div class="product-image"><span class="emoji">🔌</span></div>
-      <span class="condition">Brand New</span>
-      <h3>Chargers & Cables</h3>
-      <p>Charging accessories for your devices.</p>
-      <button onclick="orderProduct('Chargers and cables')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="television tv home appliance" data-category="Home Appliances" data-condition="Brand New">
-      <div class="product-image"><span class="emoji">📺</span></div>
-      <span class="condition">Brand New</span>
-      <h3>Televisions</h3>
-      <p>Ask us about available television models.</p>
-      <button onclick="orderProduct('Televisions')">Enquire on WhatsApp</button>
-    </article>
-
-    <article class="product" data-name="blender kitchen appliance" data-category="Home Appliances" data-condition="Brand New">
-      <div class="product-image"><span class="emoji">🥤</span></div>
-      <span class="condition">Brand New</span>
-      <h3>Kitchen Appliances</h3>
-      <p>Explore useful home and kitchen gadgets.</p>
-      <button onclick="orderProduct('Kitchen appliances')">Enquire on WhatsApp</button>
-    </article>
-
-  </div>
-
-  <div class="empty" id="empty">No products match your search. Try another category.</div>
+<section id="shop">
+<h2 class="section-title">Explore Our Products</h2>
+<div class="controls">
+<input id="search" placeholder="Search products..." oninput="filterProducts()">
+<select id="category" onchange="filterProducts()">
+<option value="">All Categories</option>
+<option>Phones</option><option>Laptops</option>
+<option>Accessories</option><option>Home Appliances</option>
+</select>
+<select id="condition" onchange="filterProducts()">
+<option value="">All Conditions</option>
+<option>Brand New</option><option>Fairly Used</option>
+</select>
+</div>
+<div class="products" id="products">
+<div class="empty">Loading products...</div>
+</div>
 </section>
 
 <section>
-  <div class="features">
-    <div class="feature">🚚<br><strong>Delivery Support</strong><br>Ask us about delivery options.</div>
-    <div class="feature">🛡️<br><strong>Trusted & Reliable</strong><br>We help you find the right gadget.</div>
-    <div class="feature">💬<br><strong>Great Support</strong><br>Contact us for enquiries.</div>
-  </div>
+<h2 class="section-title">Why Shop With Us?</h2>
+<div class="features">
+<div class="feature"><h3>✓ Trusted & Reliable</h3><p>Quality gadgets you can count on.</p></div>
+<div class="feature"><h3>🚚 Delivery Support</h3><p>We help arrange delivery for your orders.</p></div>
+<div class="feature"><h3>☎ Great Support</h3><p>Contact us for assistance and enquiries.</p></div>
+</div>
 </section>
 
-<section class="ad-section">
-  <h2>Looking for your next gadget?</h2>
-  <p>
-    FUTURE GADGET brings phones, laptops, accessories and home appliances
-    together in one place. Contact us today to enquire about available products.
-  </p>
-  <a href="https://wa.me/2348163345714?text=Hello%20FUTURE%20GADGET%2C%20I%20would%20like%20to%20make%20an%20enquiry."
-     target="_blank" rel="noopener">Advertise / Enquire with us</a>
+<section>
+<div class="ad">
+<h2>Advertise With FUTURE GADGET</h2>
+<p>Reach customers looking for quality technology and gadgets.</p>
+<a class="btn" href="https://wa.me/2348163345714">Contact Us</a>
+</div>
 </section>
-
-</main>
 
 <footer id="contact">
-  <div class="wrap">
-    <div class="footer-logo">FUTURE <span>GADGET</span></div>
-    <p>Technology for a better tomorrow.</p>
-    <p>Phones · Laptops · Accessories · Home Appliances</p>
-    <p>WhatsApp: <a href="https://wa.me/2348163345714">+234 816 334 5714</a></p>
-    <p class="email">Email: <a href="mailto:futuregadget33@gmail.com">futuregadget33@gmail.com</a></p>
-    <p>Location: Nigeria</p>
-    <small>© <span id="year"></span> FUTURE GADGET. All rights reserved.</small>
-  </div>
+<h2>FG FUTURE GADGET</h2>
+<p>Technology for a better tomorrow.</p>
+<p>WhatsApp: <a href="https://wa.me/2348163345714">+2348163345714</a></p>
+<p>Email: <a href="mailto:futuregadget33@gmail.com">futuregadget33@gmail.com</a></p>
+<p>Nigeria</p>
+<p>© 2026 FUTURE GADGET. All rights reserved.</p>
 </footer>
 
-<a class="whatsapp-float"
-   href="https://wa.me/2348163345714?text=Hello%20FUTURE%20GADGET%2C%20I%20need%20help."
-   target="_blank" rel="noopener">WhatsApp</a>
+<a class="whatsapp" href="https://wa.me/2348163345714">WhatsApp</a>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
 <script>
-const searchInput = document.getElementById("search");
-const categoryFilter = document.getElementById("categoryFilter");
-const conditionFilter = document.getElementById("conditionFilter");
+const productsElement=document.getElementById("products");
+let allProducts=[];
 
-function applyFilters() {
-  const query = searchInput.value.toLowerCase().trim();
-  const category = categoryFilter.value;
-  const condition = conditionFilter.value;
-  let visible = 0;
-
-  document.querySelectorAll(".product").forEach(product => {
-    const name = product.dataset.name.toLowerCase();
-    const productCategory = product.dataset.category;
-    const productCondition = product.dataset.condition;
-
-    const matches =
-      name.includes(query) &&
-      (!category || productCategory === category) &&
-      (!condition || productCondition === condition);
-
-    product.style.display = matches ? "" : "none";
-    if (matches) visible++;
-  });
-
-  document.getElementById("empty").style.display =
-    visible ? "none" : "block";
+function imageUrl(value){
+ if(!value)return "";
+ if(/^https?:\/\//i.test(value))return value;
+ const path=value.replace(/^product-images\//,"").replace(/^\/+/,"");
+ return window.fgSupabase.storage.from("product-images").getPublicUrl(path).data.publicUrl;
 }
 
-function chooseCategory(category) {
-  categoryFilter.value = category;
-  applyFilters();
-  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function orderProduct(product) {
-  const message =
-    "Hello FUTURE GADGET! I am interested in " + product +
-    ". Please confirm the price, condition and availability.";
-
-  window.open(
-    "https://wa.me/2348163345714?text=" + encodeURIComponent(message),
-    "_blank"
-  );
+function renderProducts(items){
+ if(!items.length){
+ productsElement.innerHTML='<div class="empty">No products found.</div>';
+ return;
+ }
+ productsElement.innerHTML=items.map(p=>{
+ const name=escapeHTML(p.name);
+ const condition=escapeHTML(p.condition);
+ const category=escapeHTML(p.category);
+ const description=escapeHTML(p.description);
+ const price=Number(p.price||0).toLocaleString("en-NG");
+ const image=imageUrl(p.image_url);
+ const message=encodeURIComponent("Hello FUTURE GADGET, I am interested in "+p.name+". Please provide more information.");
+ return `<article class="product">
+ ${image?`<img src="${escapeHTML(image)}" alt="${name}" onerror="this.style.display='none'">`:`<div style="height:175px;display:grid;place-items:center;font-size:55px;background:#f7f8fa">📱</div>`}
+ <div class="product-info">
+ <h3>${name}</h3>
+ <div class="price">₦${price}</div>
+ <div class="condition">${condition} · ${category}</div>
+ <div class="stock">${Number(p.stock||0)} in stock</div>
+ <div class="actions">
+ <a href="https://wa.me/2348163345714?text=${message}">Order</a>
+ <a class="secondary" href="https://wa.me/2348163345714?text=${message}">Enquire</a>
+ </div>
+ </div></article>`;
+ }).join("");
 }
 
-searchInput.addEventListener("input", applyFilters);
-document.getElementById("year").textContent = new Date().getFullYear();
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const c=document.getElementById("category").value;
+ const condition=document.getElementById("condition").value;
+ renderProducts(allProducts.filter(p=>
+ (p.name||"").toLowerCase().includes(q)&&
+ (!c||p.category===c)&&
+ (!condition||p.condition===condition)
+ ));
+}
+
+async function loadProducts(){
+ try{
+ if(!window.FG_CONFIG?.url||!window.FG_CONFIG?.publishableKey){
+ throw new Error("Website configuration is missing.");
+ }
+ window.fgSupabase=window.supabase.createClient(
+ window.FG_CONFIG.url,window.FG_CONFIG.publishableKey
+ );
+ const {data,error}=await window.fgSupabase.from("products")
+ .select("*").order("created_at",{ascending:false});
+ if(error)throw error;
+ allProducts=data||[];
+ renderProducts(allProducts);
+ }catch(error){
+ console.error(error);
+ productsElement.innerHTML='<div class="empty">We could not load products right now. Please contact us on WhatsApp.</div>';
+ }
+}
+loadProducts();
 </script>
-
 </body>
 </html>
