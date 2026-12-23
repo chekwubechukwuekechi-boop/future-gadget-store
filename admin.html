@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUTURE GADGET | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#17243b}
+header{background:#102b55;color:white;padding:20px}
+header h2{margin:0}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 15px #0000000c}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #d5dce7;border-radius:7px;font:inherit}
+button{padding:13px 18px;background:#0756c9;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+button.danger{background:#c62828}
+button.secondary{background:#52647c}
+.product{padding:14px 0;border-bottom:1px solid #e5eaf0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.product img{width:65px;height:65px;object-fit:contain;background:#f4f6f8}
+.product-info{flex:1;min-width:140px}
+.hidden{display:none}
+.notice{padding:12px;background:#eaf2ff;border-radius:8px;margin:12px 0}
+</style>
+</head>
+<body>
+<header><h2>FG FUTURE GADGET</h2><p>Private Admin Dashboard</p></header>
+<main>
+<section class="card" id="login">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" required placeholder="Password">
+<button type="submit">Sign In</button>
+</form>
+<p id="loginMessage"></p>
+</section>
+
+<section class="card hidden" id="dashboard">
+<h2>Product Management</h2>
+<p id="welcome"></p>
+<button class="secondary" onclick="logout()">Sign Out</button>
+<div class="notice">Add and manage products stored in your existing Supabase database.</div>
+<h3 id="formTitle">Add New Product</h3>
+<form id="productForm">
+<input id="productId" type="hidden">
+<label>Product name</label>
+<input id="name" required placeholder="Product name">
+<label>Price (₦)</label>
+<input id="price" type="number" min="0" required>
+<label>Category</label>
+<select id="category" required>
+<option value="">Choose category</option>
+<option>Phones</option>
+<option>Laptops</option>
+<option>Accessories</option>
+<option>Home Appliances</option>
+<option>Other</option>
+</select>
+<label>Condition</label>
+<select id="condition" required>
+<option value="">Choose condition</option>
+<option>Brand New</option>
+<option>Fairly Used</option>
+</select>
+<label>Stock quantity</label>
+<input id="stock" type="number" min="0" value="1" required>
+<label>Product photo</label>
+<input id="photo" type="file" accept="image/*">
+<label>Description</label>
+<textarea id="description" rows="4" placeholder="Product description"></textarea>
+<button type="submit" id="saveButton">Save Product</button>
+<button type="button" class="secondary" onclick="resetForm()">Clear</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="card hidden" id="inventory">
+<h2>All Products</h2>
+<div id="productList">Loading products...</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+<script>
+let db;
+let currentUser;
+let products=[];
+
+function showMessage(id,message){document.getElementById(id).textContent=message;}
+
+async function init(){
+if(!window.FG_CONFIG?.url||!window.FG_CONFIG?.publishableKey){
+showMessage("loginMessage","Configuration missing. Check config.js.");return;
+}
+db=window.supabase.createClient(window.FG_CONFIG.url,window.FG_CONFIG.publishableKey);
+const {data:{session}}=await db.auth.getSession();
+if(session)await checkAdmin(session.user);
+}
+
+async function checkAdmin(user){
+if(user.app_metadata?.role!=="admin"){
+await db.auth.signOut();
+showMessage("loginMessage","Access denied. This account is not an administrator.");
+return;
+}
+currentUser=user;
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("inventory").classList.remove("hidden");
+document.getElementById("welcome").textContent="Signed in: "+user.email;
+await loadProducts();
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+showMessage("loginMessage","Signing in...");
+const {data,error}=await db.auth.signInWithPassword({
+email:document.getElementById("email").value,
+password:document.getElementById("password").value
+});
+if(error){showMessage("loginMessage",error.message);return;}
+await checkAdmin(data.user);
+});
+
+async function logout(){
+await db.auth.signOut();
+location.reload();
+}
+
+async function loadProducts(){
+const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+if(error){document.getElementById("productList").textContent=error.message;return;}
+products=data||[];
+renderList();
+}
+
+function getImage(path){
+if(!path)return "";
+if(/^https?:\/\//i.test(path))return path;
+return db.storage.from("product-images").getPublicUrl(path.replace(/^product-images\//,"")).data.publicUrl;
+}
+
+function renderList(){
+const list=document.getElementById("productList");
+if(!products.length){list.textContent="No products found.";return;}
+list.innerHTML=products.map(p=>`
+<div class="product">
+<img src="${getImage(p.image_url)}" alt="">
+<div class="product-info"><strong>${safe(p.name)}</strong><br>₦${Number(p.price).toLocaleString("en-NG")} · ${safe(p.condition)}<br>Stock: ${Number(p.stock||0)}</div>
+<button onclick="editProduct('${p.id}')">Edit</button>
+<button class="danger" onclick="deleteProduct('${p.id}')">Delete</button>
+</div>`).join("");
+}
+
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function editProduct(id){
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+productId.value=p.id;name.value=p.name;price.value=p.price;
+category.value=p.category;condition.value=p.condition;
+stock.value=p.stock||0;description.value=p.description||"";
+formTitle.textContent="Edit Product";
+saveButton.textContent="Update Product";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetForm(){
+productForm.reset();productId.value="";
+formTitle.textContent="Add New Product";saveButton.textContent="Save Product";
+}
+
+document.getElementById("productForm").addEventListener("submit",async e=>{
+e.preventDefault();
+saveButton.disabled=true;
+showMessage("message","Saving product...");
+try{
+const id=productId.value;
+const file=photo.files[0];
+let image_url=products.find(p=>String(p.id)===String(id))?.image_url||null;
+if(file){
+const ext=file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g,"")||"jpg";
+const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{upsert:false});
+if(uploadError)throw uploadError;
+image_url=path;
+}
+const item={
+name:name.value.trim(),price:Number(price.value),
+category:category.value,condition:condition.value,
+stock:Number(stock.value),description:description.value.trim(),image_url
+};
+let result;
+if(id)result=await db.from("products").update(item).eq("id",id);
+else result=await db.from("products").insert(item);
+if(result.error)throw result.error;
+showMessage("message","Product saved successfully.");
+resetForm();await loadProducts();
+}catch(error){showMessage("message","Error: "+error.message);}
+finally{saveButton.disabled=false;}
+});
+
+async function deleteProduct(id){
+if(!confirm("Delete this product?"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){showMessage("message",error.message);return;}
+showMessage("message","Product deleted.");
+await loadProducts();
+}
+
+init();
+</script>
+</body>
+</html>
